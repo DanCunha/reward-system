@@ -1,0 +1,45 @@
+<div class="dashboard-header">
+    <h2>Sistema de Recompensas</h2>
+</div>
+
+<mat-card class="reward-card">
+    <mat-card-header>
+        <mat-card-title>Resgatar Recompensa</mat-card-title>
+        <mat-card-subtitle>Subtrai os pontos do saldo da criança</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+        <form [formGroup]="rewardForm" (ngSubmit)="redeemReward()" class="reward-form">
+
+            <div class="form-row">
+                <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>Selecione a Criança</mat-label>
+                    <select matNativeControl formControlName="childId" required>
+                        <option value="" disabled selected>-- Escolha --</option>
+                        <option *ngFor="let child of children" [value]="child.id">
+                            {{ child.name }} (Saldo: {{ child.pointsBalance }})
+                        </option>
+                    </select>
+                </mat-form-field>
+            </div>
+
+            <div class="form-row">
+                <mat-form-field appearance="fill">
+                    <mat-label>Qual a recompensa?</mat-label>
+                    <input matInput formControlName="rewardName" placeholder="Ex: Sorvete extra, 1h videogame">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Custo em Pontos</mat-label>
+                    <input matInput type="number" formControlName="pointsNeeded">
+                </mat-form-field>
+            </div>
+
+            <div class="actions">
+                <button mat-raised-button color="accent" type="submit" [disabled]="rewardForm.invalid || isSubmitting">
+                    {{ isSubmitting ? 'Processando...' : 'Resgatar Agora' }}
+                </button>
+            </div>
+        </form>
+    </mat-card-content>
+</mat-card>

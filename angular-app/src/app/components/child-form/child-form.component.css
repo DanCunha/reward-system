@@ -1,0 +1,18 @@
+.form-card {
+    max-width: 500px;
+    margin: 2rem auto;
+}
+
+.child-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}

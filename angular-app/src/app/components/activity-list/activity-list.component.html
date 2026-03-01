@@ -1,0 +1,70 @@
+<div class="header">
+    <h2>Atividades de {{ child?.name }}</h2>
+    <button mat-button routerLink="/dashboard"><mat-icon>arrow_back</mat-icon> Voltar</button>
+</div>
+
+<!-- Forms de Nova Atividade -->
+<mat-card class="activity-form-card">
+    <mat-card-header>
+        <mat-card-title>Nova Atividade</mat-card-title>
+        <mat-card-subtitle>Adicione uma tarefa para ser recompensada com pontos.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+        <form [formGroup]="activityForm" (ngSubmit)="onSubmit()" class="activity-form">
+            <div class="form-row">
+                <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>Título</mat-label>
+                    <input matInput formControlName="title" placeholder="Ex: Arrumar a cama">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="small-width">
+                    <mat-label>Pontos Oferecidos</mat-label>
+                    <input matInput type="number" formControlName="points">
+                </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Descrição (opcional)</mat-label>
+                <textarea matInput formControlName="description"></textarea>
+            </mat-form-field>
+
+            <div class="actions">
+                <button mat-raised-button color="primary" type="submit"
+                    [disabled]="activityForm.invalid || isSubmitting">
+                    {{ isSubmitting ? 'Salvando...' : 'Adicionar' }}
+                </button>
+            </div>
+        </form>
+    </mat-card-content>
+</mat-card>
+
+<!-- Lista de Atividades -->
+<h3>Lista de Tarefas</h3>
+<mat-list>
+    <div *ngIf="activities.length === 0" class="empty-list">
+        Nenhuma atividade cadastrada. Crie uma acima!
+    </div>
+
+    <mat-list-item *ngFor="let act of activities" class="activity-item">
+        <mat-icon matListItemIcon [ngClass]="{'completed-icon': act.isCompleted, 'pending-icon': !act.isCompleted}">
+            {{ act.isCompleted ? 'check_circle' : 'radio_button_unchecked' }}
+        </mat-icon>
+
+        <div matListItemTitle [ngClass]="{'completed-text': act.isCompleted}">
+            {{ act.title }} ({{ act.points }} pt)
+        </div>
+        <div matListItemLine>{{ act.description || 'Sem descrição' }}</div>
+
+        <div class="item-actions">
+            <button mat-icon-button color="accent" *ngIf="!act.isCompleted" (click)="completeActivity(act.id)"
+                title="Concluir Atividade">
+                <mat-icon>done</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" *ngIf="!act.isCompleted" (click)="deleteActivity(act.id)"
+                title="Apagar Atividade">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+    </mat-list-item>
+</mat-list>

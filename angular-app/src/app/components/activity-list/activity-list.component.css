@@ -1,0 +1,63 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.activity-form-card {
+    margin-bottom: 2rem;
+}
+
+.activity-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.full-width {
+    flex: 3;
+}
+
+.small-width {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.activity-item {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.completed-icon {
+    color: #4caf50;
+}
+
+.pending-icon {
+    color: #ff9800;
+}
+
+.completed-text {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+}
+
+.empty-list {
+    padding: 2rem;
+    text-align: center;
+    color: #777;
+}
